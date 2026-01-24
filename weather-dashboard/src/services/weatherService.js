@@ -74,9 +74,11 @@ const getWeatherIcon = (condition) => {
 
 export const fetchWeatherData = async (city) => {
     try {
-        // Explicitly use the /weather endpoint
+        // Use backend API
+        const userId = localStorage.getItem('weather_userId') || 'guest';
+        
         const response = await fetch(
-            `${BASE_URL}/weather?q=${city}&appid=${API_KEY}`
+            `/api/weather?city=${city}&userId=${userId}`
         );
 
         if (!response.ok) {
@@ -86,7 +88,8 @@ export const fetchWeatherData = async (city) => {
             throw new Error('Failed to fetch weather data');
         }
 
-        const data = await response.json();
+        const backendData = await response.json();
+        const data = backendData.raw;
 
         return {
             city: data.name,
